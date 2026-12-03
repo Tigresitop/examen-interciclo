@@ -1,62 +1,44 @@
-# Examen interciclo - Subtotal de un pedido
+# Subtotal de un pedido
 
-Aplicacion con dos servicios HTTP hechos en Node.js (sin librerias externas):
+Dos servicios en Node.js:
 
-- **entrada**: recibe cantidad y precio, puerto 3000 (publicado al host).
-- **procesador**: calcula cantidad x precio, puerto 4000 (solo red interna).
+- entrada: recibe cantidad y precio (puerto 3000).
+- procesador: calcula cantidad x precio (puerto 4000, solo interno).
 
 ## Requisitos
 
 - Docker Desktop
-- Docker Compose
 
-## Estructura
-
-```
-entrada/server.js
-procesador/server.js
-dockerfile
-docker/compose.yaml
-```
-
-## Ejecucion
+## Ejecutar
 
 ```
 cd docker
 docker compose up --build
 ```
 
-Ver los contenedores:
+Ver contenedores:
 
 ```
 docker compose ps
 ```
 
-## Prueba
-
-Navegador:
-
-```
-http://localhost:3000/subtotal?cantidad=3&precio=4
-```
-
-curl:
+## Probar
 
 ```
 curl "http://localhost:3000/subtotal?cantidad=3&precio=4"
 ```
 
-Resultado:
+Respuesta:
 
 ```
 {"cantidad":3,"precio":4,"subtotal":12}
 ```
 
-Para probar otros valores se cambian cantidad y precio en la URL, por ejemplo `?cantidad=5&precio=2.5`.
+Para otros valores cambiar cantidad y precio en la URL. Tambien se puede abrir en el navegador.
 
-## Recorrido de la solicitud
+## Recorrido
 
-El cliente llama a entrada en localhost:3000, entrada llama a procesador en `http://procesador:4000/calcular`, procesador calcula el subtotal y devuelve el JSON a entrada, y entrada se lo devuelve al cliente.
+Cliente -> entrada (localhost:3000) -> procesador (procesador:4000) -> entrada -> cliente.
 
 ## Detener
 

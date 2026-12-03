@@ -1,0 +1,22 @@
+services:
+  procesador:
+    build:
+      context: ..
+      dockerfile: dockerfile
+      args:
+        SERVICIO: procesador
+    expose:
+      - "4000"
+
+  entrada:
+    build:
+      context: ..
+      dockerfile: dockerfile
+      args:
+        SERVICIO: entrada
+    ports:
+      - "3000:3000"
+    environment:
+      - URL_PROCESADOR=http://procesador:4000
+    depends_on:
+      - procesador
